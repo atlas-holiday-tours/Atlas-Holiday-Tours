@@ -2,9 +2,10 @@ import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
 import { SiteHeader } from "@/components/site-header"
 import { Eyebrow } from "@/components/typography"
+import { siteConfig } from "@/lib/site"
 
 /** Header used on secondary pages (legal pages): site navigation plus a page title. */
-export function PageHeader({ title, eyebrow = "Atlas Adventures" }: { title: string; eyebrow?: string }) {
+export function PageHeader({ title, eyebrow = siteConfig.name }: { title: string; eyebrow?: string }) {
   return (
     <>
       <SiteHeader />

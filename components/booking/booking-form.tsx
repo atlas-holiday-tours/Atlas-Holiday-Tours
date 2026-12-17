@@ -19,6 +19,8 @@ const fitnessLevels = ["Beginner", "Intermediate", "Advanced"]
 const fieldClass =
   "h-[52px] data-[size=default]:h-[52px] w-full rounded-lg border-ink/18 bg-white px-4 text-[15px] shadow-none hover:border-ink/35"
 const labelClass = "mb-2.5 text-[13px] font-semibold"
+/** Keeps the pre-filled WhatsApp link short enough for every browser and phone. */
+const MAX_NOTE_LENGTH = 500
 
 /** Booking card: group pricing, trip details and a pre-filled WhatsApp message. */
 export function BookingForm({ offer }: { offer: Offer }) {
@@ -124,10 +126,10 @@ export function BookingForm({ offer }: { offer: Offer }) {
                 ref={dateButtonRef}
                 type="button"
                 aria-labelledby="date-label date-value"
-                aria-invalid={dateError}
+                data-invalid={dateError || undefined}
                 aria-describedby={dateError ? "date-error" : undefined}
                 className={cn(
-                  "flex items-center justify-between border text-left outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive",
+                  "flex items-center justify-between border text-left outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 data-invalid:border-destructive",
                   fieldClass,
                 )}
               >
@@ -205,6 +207,7 @@ export function BookingForm({ offer }: { offer: Offer }) {
             id="dietary-restrictions"
             value={dietaryRestrictions}
             onChange={(event) => setDietaryRestrictions(event.target.value)}
+            maxLength={MAX_NOTE_LENGTH}
             placeholder="Allergies..."
             className="min-h-[84px] resize-y rounded-lg border-ink/18 bg-white px-4 py-3.5 text-[15px] shadow-none md:text-[15px]"
           />
@@ -218,6 +221,7 @@ export function BookingForm({ offer }: { offer: Offer }) {
             id="special-requests"
             value={specialRequests}
             onChange={(event) => setSpecialRequests(event.target.value)}
+            maxLength={MAX_NOTE_LENGTH}
             placeholder="Any special requests or notes..."
             className="min-h-[84px] resize-y rounded-lg border-ink/18 bg-white px-4 py-3.5 text-[15px] shadow-none md:text-[15px]"
           />

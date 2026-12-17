@@ -5,7 +5,7 @@ import Link from "next/link"
 import { Menu, MessageCircle, X } from "lucide-react"
 import { BrandLogo } from "@/components/brand"
 import { pillButton } from "@/components/pill-button"
-import { generalInquiryMessage, whatsappUrl } from "@/lib/site"
+import { generalInquiryMessage, siteConfig, whatsappUrl } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
 const navLinks = [
@@ -46,7 +46,7 @@ export function SiteHeader({ variant = "solid", active }: SiteHeaderProps) {
       )}
     >
       <div className="shell flex h-[72px] items-center justify-between lg:h-24">
-        <Link href="/" aria-label="Atlas Adventures – home" className="rounded-full">
+        <Link href="/" aria-label={`${siteConfig.name} – home`} className="rounded-full">
           <BrandLogo tone={transparent ? "outline" : "night"} />
         </Link>
 

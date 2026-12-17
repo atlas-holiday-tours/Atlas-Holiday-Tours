@@ -41,7 +41,7 @@ export function OfferCard({
 
       <div className="flex flex-1 flex-col p-5 lg:px-7 lg:pb-[26px] lg:pt-7">
         <h3 className="mb-2 font-serif text-[23px] font-normal leading-[1.15] tracking-[-0.01em] lg:mb-3 lg:text-[28px] lg:leading-[1.14]">
-          <Link href={`/book/${offer.id}`} className="outline-none after:absolute after:inset-0">
+          <Link href={`/book/${offer.id}/`} className="outline-none after:absolute after:inset-0">
             {offer.name}
           </Link>
         </h3>

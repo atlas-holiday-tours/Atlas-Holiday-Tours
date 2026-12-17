@@ -7,7 +7,7 @@ import { formatPrice, siteConfig } from "@/lib/site"
 
 export const metadata: Metadata = pageMetadata({
   title: "Terms of Service",
-  description: "Booking, payment, cancellation and safety terms for Atlas Adventures tours.",
+  description: `Booking, payment, cancellation and safety terms for ${siteConfig.name} tours.`,
   path: "/terms/",
 })
 
@@ -20,7 +20,7 @@ export default function TermsPage() {
         <Card className="border-ink/10 py-8 shadow-none">
           <CardHeader className="border-b border-ink/10">
             <CardTitle className="font-serif font-normal text-2xl sm:text-3xl text-ink flex items-center space-x-3">
-              <FileText className="h-8 w-8 text-clay" />
+              <FileText aria-hidden className="h-8 w-8 text-clay" />
               <span>Terms and Conditions</span>
             </CardTitle>
             <p className="text-stone mt-2">Last updated: January 2024</p>
@@ -28,17 +28,17 @@ export default function TermsPage() {
           <CardContent className="max-w-none mt-6 space-y-6">
             <section>
               <h2 className="font-serif text-2xl font-normal text-ink flex items-center space-x-2 mb-3">
-                <Shield className="h-6 w-6 text-clay" />
+                <Shield aria-hidden className="h-6 w-6 text-clay" />
                 <span>1. Acceptance of Terms</span>
               </h2>
               <p className="text-stone-dark leading-relaxed">
-                By booking a trek or adventure with Atlas Adventures, you acknowledge that you have read, understood, and agree to be bound by these Terms of Service. These terms apply to all services offered, including mountain trekking, hiking, biking tours, and desert expeditions in Morocco.
+                By booking a trek or adventure with {siteConfig.name}, you acknowledge that you have read, understood, and agree to be bound by these Terms of Service. These terms apply to all services offered, including mountain trekking, hiking, biking tours, and desert expeditions in Morocco.
               </p>
             </section>
 
             <section>
               <h2 className="font-serif text-2xl font-normal text-ink flex items-center space-x-2 mb-3">
-                <AlertTriangle className="h-6 w-6 text-clay" />
+                <AlertTriangle aria-hidden className="h-6 w-6 text-clay" />
                 <span>2. Health and Safety Requirements</span>
               </h2>
               <p className="text-stone-dark leading-relaxed mb-3">
@@ -52,13 +52,13 @@ export default function TermsPage() {
                 <li>You understand that altitude sickness is a risk above 2,500 meters and that proper acclimatization is essential.</li>
               </ul>
               <p className="text-stone-dark leading-relaxed mt-3">
-                Clients with pre-existing medical conditions must consult their doctor before booking and inform Atlas Adventures of any relevant health information.
+                Clients with pre-existing medical conditions must consult their doctor before booking and inform {siteConfig.name} of any relevant health information.
               </p>
             </section>
 
             <section>
               <h2 className="font-serif text-2xl font-normal text-ink flex items-center space-x-2 mb-3">
-                <Calendar className="h-6 w-6 text-clay" />
+                <Calendar aria-hidden className="h-6 w-6 text-clay" />
                 <span>3. Booking and Payment</span>
               </h2>
               <p className="text-stone-dark leading-relaxed mb-3">
@@ -82,19 +82,19 @@ export default function TermsPage() {
                 <li><strong>Less than 7 days before departure:</strong> No refund.</li>
               </ul>
               <p className="text-stone-dark leading-relaxed mt-3 font-semibold">
-                Force Majeure: In the event of extreme weather conditions, natural disasters, or other circumstances beyond our control that make the trek unsafe, Atlas Adventures reserves the right to cancel or modify the itinerary. In such cases, we will offer a full refund or the option to reschedule at no additional cost.
+                Force Majeure: In the event of extreme weather conditions, natural disasters, or other circumstances beyond our control that make the trek unsafe, {siteConfig.name} reserves the right to cancel or modify the itinerary. In such cases, we will offer a full refund or the option to reschedule at no additional cost.
               </p>
             </section>
 
             <section>
               <h2 className="font-serif text-2xl font-normal text-ink mb-3">5. Limitation of Liability</h2>
               <p className="text-stone-dark leading-relaxed mb-3">
-                Atlas Adventures takes every reasonable precaution to ensure the safety and well-being of our clients. However, mountain trekking involves inherent risks. By booking with us, you acknowledge that:
+                {siteConfig.name} takes every reasonable precaution to ensure the safety and well-being of our clients. However, mountain trekking involves inherent risks. By booking with us, you acknowledge that:
               </p>
               <ul className="list-disc pl-6 space-y-2 text-stone-dark">
-                <li>Atlas Adventures, its guides, and partners are not liable for injuries, accidents, illness, or loss of property that occur during the trek.</li>
+                <li>{siteConfig.name}, its guides, and partners are not liable for injuries, accidents, illness, or loss of property that occur during the trek.</li>
                 <li>You participate at your own risk and are responsible for your own travel insurance, including coverage for high-altitude trekking and medical evacuation.</li>
-                <li>The guide's decisions regarding safety and itinerary changes are final and must be respected.</li>
+                <li>The guide&apos;s decisions regarding safety and itinerary changes are final and must be respected.</li>
               </ul>
             </section>
 
@@ -114,7 +114,7 @@ export default function TermsPage() {
             <section>
               <h2 className="font-serif text-2xl font-normal text-ink mb-3">7. Conduct and Behavior</h2>
               <p className="text-stone-dark leading-relaxed">
-                All participants are expected to behave respectfully towards guides, fellow trekkers, local communities, and the natural environment. Atlas Adventures reserves the right to remove any participant whose behavior is deemed dangerous, disruptive, or disrespectful, without refund.
+                All participants are expected to behave respectfully towards guides, fellow trekkers, local communities, and the natural environment. {siteConfig.name} reserves the right to remove any participant whose behavior is deemed dangerous, disruptive, or disrespectful, without refund.
               </p>
             </section>
 
@@ -128,7 +128,7 @@ export default function TermsPage() {
             <section>
               <h2 className="font-serif text-2xl font-normal text-ink mb-3">9. Changes to Terms</h2>
               <p className="text-stone-dark leading-relaxed">
-                Atlas Adventures reserves the right to modify these Terms of Service at any time. Updated terms will be posted on this page with a revised "Last updated" date.
+                {siteConfig.name} reserves the right to modify these Terms of Service at any time. Updated terms will be posted on this page with a revised &ldquo;Last updated&rdquo; date.
               </p>
             </section>
 

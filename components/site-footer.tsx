@@ -12,9 +12,9 @@ const quickLinks = [
 ]
 
 const legalLinks = [
-  { href: "/terms", label: "Terms of Service" },
-  { href: "/privacy", label: "Privacy Policy" },
-  { href: "/legal", label: "Legal Notice" },
+  { href: "/terms/", label: "Terms of Service" },
+  { href: "/privacy/", label: "Privacy Policy" },
+  { href: "/legal/", label: "Legal Notice" },
 ]
 
 const socialLinks = [
