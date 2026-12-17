@@ -2,7 +2,7 @@
 
 Site vitrine de treks guidés dans le Haut Atlas (Maroc), réservation par WhatsApp.
 
-En ligne : https://yanis-belfkih.github.io/Atlas-Adventure/
+En ligne : https://atlas-holiday-tours.github.io/Atlas-Holiday-Tours/
 
 ## Stack
 
