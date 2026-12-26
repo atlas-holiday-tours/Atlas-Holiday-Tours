@@ -3,7 +3,7 @@
  * Update contact details, links and pricing constants here — they are used across the whole site.
  */
 export const siteConfig = {
-  name: "Atlas Adventures",
+  name: "Unique Atlas Adventures",
   /**
    * Public URL of the deployed site, including the sub-folder on GitHub Pages
    * (used for SEO: canonical URLs, sitemap, social previews).

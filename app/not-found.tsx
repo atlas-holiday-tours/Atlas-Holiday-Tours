@@ -13,7 +13,7 @@ export default function NotFound() {
   return (
     <main className="flex min-h-screen flex-col items-center justify-center px-5 text-center">
       <span className="mb-8 flex size-16 items-center justify-center rounded-full bg-night text-white">
-        <BrandMark className="size-8" />
+        <BrandMark className="w-[52px] -translate-y-0.5" />
       </span>
       <h1 className="mb-3 font-serif text-[40px] leading-[1.05] tracking-[-0.02em] md:text-[56px]">Page Not Found</h1>
       <p className="mb-8 max-w-md text-stone">The page or trek you are looking for doesn&apos;t exist.</p>

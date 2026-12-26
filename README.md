@@ -1,4 +1,4 @@
-# Atlas Adventures
+# Unique Atlas Adventures
 
 Site vitrine de treks guidés dans le Haut Atlas (Maroc), réservation par WhatsApp.
 

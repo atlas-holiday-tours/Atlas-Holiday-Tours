@@ -79,7 +79,7 @@ export function SiteFooter() {
         <div
           aria-hidden
           data-wordmark={siteConfig.name}
-          className="mb-7 mt-14 whitespace-nowrap font-serif text-[clamp(52px,11.6vw,168px)] font-light leading-none tracking-[-0.04em] text-white/[0.07] before:content-[attr(data-wordmark)] lg:mb-9 lg:mt-20"
+          className="mb-7 mt-14 whitespace-nowrap font-serif text-[clamp(28px,8.8vw,150px)] font-light leading-none tracking-[-0.04em] text-white/[0.07] before:content-[attr(data-wordmark)] lg:mb-9 lg:mt-20"
         />
 
         <div className="flex flex-col gap-2 border-t border-white/12 pt-7 text-sm text-white/50 md:flex-row md:justify-between">

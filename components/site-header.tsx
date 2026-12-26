@@ -50,7 +50,7 @@ export function SiteHeader({ variant = "solid", active }: SiteHeaderProps) {
           <BrandLogo tone={transparent ? "outline" : "night"} />
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-11 text-[15px] font-medium lg:flex">
+        <nav aria-label="Main" className="hidden items-center gap-7 text-[15px] font-medium lg:flex xl:gap-11">
           {navLinks.map((link) => (
             <Link
               key={link.href}
@@ -83,7 +83,7 @@ export function SiteHeader({ variant = "solid", active }: SiteHeaderProps) {
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
           className={cn(
-            "flex size-11 items-center justify-center rounded-full transition-colors lg:hidden",
+            "flex size-11 shrink-0 items-center justify-center rounded-full transition-colors lg:hidden",
             transparent ? "bg-white/15 hover:bg-white/25" : "bg-ink/5 hover:bg-ink/10",
           )}
         >

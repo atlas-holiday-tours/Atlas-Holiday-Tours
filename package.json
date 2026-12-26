@@ -1,8 +1,8 @@
 {
-  "name": "atlas-adventures",
+  "name": "unique-atlas-adventures",
   "version": "1.0.0",
   "private": true,
-  "description": "Atlas Adventures – trekking tours in Morocco's Atlas Mountains",
+  "description": "Unique Atlas Adventures – trekking tours in Morocco's Atlas Mountains",
   "engines": {
     "node": ">=20.9.0"
   },
