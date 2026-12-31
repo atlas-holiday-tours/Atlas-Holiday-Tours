@@ -9,8 +9,8 @@ export const dynamic = "force-static"
  * Date the content last changed, told to search engines. Update it when the treks or the legal
  * pages change: a date that moves at every build would make them recrawl pages for nothing.
  */
-const CONTENT_UPDATED = new Date("2026-12-25")
-const LEGAL_UPDATED = new Date("2026-12-25")
+const CONTENT_UPDATED = new Date("2026-12-31")
+const LEGAL_UPDATED = new Date("2026-12-31")
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const offers = getAllOffers().map((offer) => ({

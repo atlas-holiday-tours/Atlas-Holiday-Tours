@@ -10,14 +10,15 @@ export function sortedTiers(offer: Offer) {
  * Price per person for a given group size.
  * - Without group pricing: the base price applies to everyone.
  * - With group pricing: the largest tier not exceeding the group size applies
- *   (the last tier covers "N or more"). Solo travelers pay the smallest tier plus the solo supplement.
+ *   (the last tier covers "N or more"). Solo travelers pay `soloPrice` when the tour has one,
+ *   otherwise the smallest tier plus the solo supplement.
  */
 export function getPricePerPerson(offer: Offer, participants: number): number {
   const tiers = sortedTiers(offer)
   if (tiers.length === 0) return offer.price
 
   if (participants < tiers[0].people) {
-    return tiers[0].pricePerPerson + siteConfig.pricing.soloSupplement
+    return offer.soloPrice ?? tiers[0].pricePerPerson + siteConfig.pricing.soloSupplement
   }
 
   const tier = tiers.filter((t) => t.people <= participants).at(-1) ?? tiers[0]

@@ -23,7 +23,7 @@ export default function LegalPage() {
               <Scale aria-hidden className="h-8 w-8 text-clay" />
               <span>Legal Notice</span>
             </CardTitle>
-            <p className="text-stone mt-2">Mentions Légales / Legal Information</p>
+            <p className="text-stone mt-2">Mentions Légales / Legal Information · Last updated: December 2026</p>
           </CardHeader>
           <CardContent className="max-w-none mt-6 space-y-6">
             <section>
@@ -35,14 +35,14 @@ export default function LegalPage() {
                 <div className="flex items-start space-x-3">
                   <Mountain aria-hidden className="h-5 w-5 text-clay mt-1 flex-shrink-0" />
                   <div>
-                    <p className="font-semibold text-ink">Company Name:</p>
+                    <p className="font-semibold text-ink">Trading Name:</p>
                     <p className="text-stone-dark">{siteConfig.name}</p>
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
                   <MapPin aria-hidden className="h-5 w-5 text-clay mt-1 flex-shrink-0" />
                   <div>
-                    <p className="font-semibold text-ink">Headquarters:</p>
+                    <p className="font-semibold text-ink">Location:</p>
                     <p className="text-stone-dark">Imlil Village</p>
                     <p className="text-stone-dark">Atlas Mountains, Al Haouz Province</p>
                     <p className="text-stone-dark">Marrakech-Safi Region, Morocco</p>
@@ -51,8 +51,8 @@ export default function LegalPage() {
                 <div className="flex items-start space-x-3">
                   <User aria-hidden className="h-5 w-5 text-clay mt-1 flex-shrink-0" />
                   <div>
-                    <p className="font-semibold text-ink">Business Type:</p>
-                    <p className="text-stone-dark">Licensed Mountain Guiding and Trekking Services</p>
+                    <p className="font-semibold text-ink">Activity:</p>
+                    <p className="text-stone-dark">Guided treks and tours in Morocco, with {siteConfig.guideName}</p>
                   </div>
                 </div>
               </div>
@@ -69,73 +69,39 @@ export default function LegalPage() {
                   <div>
                     <p className="font-semibold text-ink">WhatsApp / Phone:</p>
                     <p className="text-stone-dark">{siteConfig.contact.phoneDisplay}</p>
-                    <p className="text-stone text-sm mt-1">Available 7 days a week for booking inquiries</p>
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
                   <Mail aria-hidden className="h-5 w-5 text-clay mt-1 flex-shrink-0" />
                   <div>
-                    <p className="font-semibold text-ink">Contact Method:</p>
-                    <p className="text-stone-dark">Via website booking form or WhatsApp</p>
-                  </div>
-                </div>
-                <div className="flex items-start space-x-3">
-                  <MapPin aria-hidden className="h-5 w-5 text-clay mt-1 flex-shrink-0" />
-                  <div>
-                    <p className="font-semibold text-ink">Office Location:</p>
-                    <p className="text-stone-dark">Center of Imlil Village, adjacent to the main square</p>
-                    <p className="text-stone text-sm mt-1">Open daily for in-person consultations</p>
+                    <p className="font-semibold text-ink">Email:</p>
+                    <p className="text-stone-dark">{siteConfig.contact.email}</p>
                   </div>
                 </div>
               </div>
             </section>
 
             <section>
-              <h2 className="font-serif text-2xl font-normal text-ink mb-3">3. Professional Certifications</h2>
-              <p className="text-stone-dark leading-relaxed mb-3">
-                {siteConfig.name} operates with full compliance with Moroccan tourism and mountain guiding regulations:
+              <h2 className="font-serif text-2xl font-normal text-ink mb-3">3. Website Hosting</h2>
+              <p className="text-stone-dark leading-relaxed">
+                This website is hosted on GitHub Pages by GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States.
               </p>
-              <ul className="list-disc pl-6 space-y-2 text-stone-dark">
-                <li>All guides are certified by the Moroccan Ministry of Tourism and hold official mountain guide licenses.</li>
-                <li>Our team members have completed specialized high-altitude training and wilderness first aid certification.</li>
-                <li>We maintain comprehensive professional liability insurance for all trekking operations.</li>
-                <li>Our business is registered with the Moroccan tourism authorities and operates in full legal compliance.</li>
-              </ul>
             </section>
 
             <section>
-              <h2 className="font-serif text-2xl font-normal text-ink mb-3">4. Website Hosting and Technical Information</h2>
-              <p className="text-stone-dark leading-relaxed mb-3">
-                This website is built using modern web technologies to ensure security, speed, and accessibility:
+              <h2 className="font-serif text-2xl font-normal text-ink mb-3">4. Intellectual Property</h2>
+              <p className="text-stone-dark leading-relaxed">
+                The text, photographs, logo and design of this website are protected by intellectual property law. They may not be reproduced, distributed or used commercially without the permission of their owner.
               </p>
-              <ul className="list-disc pl-6 space-y-2 text-stone-dark">
-                <li><strong>Framework:</strong> Next.js (React-based web framework)</li>
-                <li><strong>Hosting:</strong> GitHub Pages — GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States (website served over HTTPS)</li>
-                <li><strong>Domain:</strong> Registered and maintained according to international standards</li>
-                <li><strong>Security:</strong> Regular updates and security patches applied</li>
-              </ul>
             </section>
 
             <section>
-              <h2 className="font-serif text-2xl font-normal text-ink mb-3">5. Intellectual Property</h2>
-              <p className="text-stone-dark leading-relaxed mb-3">
-                All content on this website, including but not limited to text, images, logos, graphics, and design elements, is the property of {siteConfig.name} or used with permission.
-              </p>
-              <ul className="list-disc pl-6 space-y-2 text-stone-dark">
-                <li>The {siteConfig.name} name and logo are trademarks of our company.</li>
-                <li>All photographs of treks, mountains, and landscapes are either taken by our team or used under appropriate licenses.</li>
-                <li>Unauthorized reproduction, distribution, or commercial use of website content is strictly prohibited.</li>
-                <li>Clients are welcome to share their personal trek photos on social media with proper attribution.</li>
-              </ul>
-            </section>
-
-            <section>
-              <h2 className="font-serif text-2xl font-normal text-ink mb-3">6. Website Content and Accuracy</h2>
+              <h2 className="font-serif text-2xl font-normal text-ink mb-3">5. Website Content and Accuracy</h2>
               <p className="text-stone-dark leading-relaxed">
                 We strive to maintain accurate and up-to-date information on this website regarding our trekking services, prices, and itineraries. However:
               </p>
               <ul className="list-disc pl-6 space-y-2 text-stone-dark mt-3">
-                <li>Prices are subject to change based on group size, season, and currency fluctuations.</li>
+                <li>Displayed prices may change, but never for a booking that has already been confirmed.</li>
                 <li>Trek itineraries may be modified due to weather conditions, safety concerns, or other factors beyond our control.</li>
                 <li>Final booking details and pricing will be confirmed in writing before payment.</li>
                 <li>We reserve the right to update website content without prior notice.</li>
@@ -143,54 +109,42 @@ export default function LegalPage() {
             </section>
 
             <section>
-              <h2 className="font-serif text-2xl font-normal text-ink mb-3">7. External Links and Third-Party Content</h2>
+              <h2 className="font-serif text-2xl font-normal text-ink mb-3">6. External Links and Third-Party Content</h2>
               <p className="text-stone-dark leading-relaxed">
                 Our website may contain links to external websites (such as TripAdvisor for reviews, WhatsApp for communication, or social media platforms). {siteConfig.name} is not responsible for the content, privacy practices, or availability of third-party websites. We recommend reviewing the terms and privacy policies of any external sites you visit.
               </p>
             </section>
 
             <section>
-              <h2 className="font-serif text-2xl font-normal text-ink mb-3">8. Limitation of Liability</h2>
+              <h2 className="font-serif text-2xl font-normal text-ink mb-3">7. Availability of the Website</h2>
               <p className="text-stone-dark leading-relaxed">
-                While we take every reasonable measure to ensure the accuracy and functionality of this website, {siteConfig.name} cannot guarantee uninterrupted access or complete freedom from errors. We are not liable for:
-              </p>
-              <ul className="list-disc pl-6 space-y-2 text-stone-dark mt-3">
-                <li>Technical issues, server downtime, or internet connectivity problems</li>
-                <li>Any damages resulting from the use or inability to use this website</li>
-                <li>Inaccuracies or outdated information (always confirm details directly with us before booking)</li>
-              </ul>
-            </section>
-
-            <section>
-              <h2 className="font-serif text-2xl font-normal text-ink mb-3">9. Governing Law and Jurisdiction</h2>
-              <p className="text-stone-dark leading-relaxed">
-                This website and all services offered by {siteConfig.name} are governed by the laws of the Kingdom of Morocco. Any disputes arising from the use of this website or our services shall be subject to the exclusive jurisdiction of Moroccan courts.
+                We do our best to keep this website accurate and available, but we cannot guarantee uninterrupted access or the complete absence of errors. If you notice a mistake, please tell us. Nothing on this page limits any liability that cannot be excluded by law.
               </p>
             </section>
 
             <section>
-              <h2 className="font-serif text-2xl font-normal text-ink mb-3">10. Dispute Resolution</h2>
+              <h2 className="font-serif text-2xl font-normal text-ink mb-3">8. Governing Law and Disputes</h2>
               <p className="text-stone-dark leading-relaxed">
-                In the unlikely event of a dispute, we encourage open communication and will make every effort to resolve issues amicably. Clients are invited to contact us directly via WhatsApp or email to discuss any concerns before pursuing formal legal action.
+                This website and the services offered by {siteConfig.name} are governed by Moroccan law. If you have a concern, please contact us first by WhatsApp or email so we can look for an amicable solution. If none is found, the dispute may be brought before the competent courts. This does not deprive consumers of the mandatory protections or the courts available to them by law.
               </p>
             </section>
 
             <section>
-              <h2 className="font-serif text-2xl font-normal text-ink mb-3">11. Accessibility Commitment</h2>
+              <h2 className="font-serif text-2xl font-normal text-ink mb-3">9. Accessibility Commitment</h2>
               <p className="text-stone-dark leading-relaxed">
                 We are committed to making our website accessible to all users, including those with disabilities. Our site is designed to be responsive and mobile-friendly. If you encounter any accessibility barriers, please contact us so we can assist you.
               </p>
             </section>
 
             <section>
-              <h2 className="font-serif text-2xl font-normal text-ink mb-3">12. Updates to Legal Notice</h2>
+              <h2 className="font-serif text-2xl font-normal text-ink mb-3">10. Updates to Legal Notice</h2>
               <p className="text-stone-dark leading-relaxed">
-                {siteConfig.name} reserves the right to modify this Legal Notice at any time. Material changes will be reflected with an updated &ldquo;Last Modified&rdquo; date. Your continued use of the website after changes constitutes acceptance of the updated terms.
+                We may update this Legal Notice. The date at the top of this page shows when it was last changed.
               </p>
             </section>
 
             <section>
-              <h2 className="font-serif text-2xl font-normal text-ink mb-3">13. Contact for Legal Inquiries</h2>
+              <h2 className="font-serif text-2xl font-normal text-ink mb-3">11. Contact for Legal Inquiries</h2>
               <p className="text-stone-dark leading-relaxed">
                 For any legal questions, concerns, or requests regarding this notice or our business operations, please contact us:
               </p>
@@ -199,17 +153,9 @@ export default function LegalPage() {
                 <li>Imlil Village, Atlas Mountains</li>
                 <li>Marrakech-Safi Region, Morocco</li>
                 <li><strong>WhatsApp:</strong> {siteConfig.contact.phoneDisplay}</li>
+                <li><strong>Email:</strong> {siteConfig.contact.email}</li>
               </ul>
             </section>
-
-            <div className="bg-clay-light border-l-4 border-clay p-4 mt-8">
-              <p className="text-ink font-semibold mb-2">
-                Transparency and Trust
-              </p>
-              <p className="text-stone-dark">
-                At {siteConfig.name}, we believe in operating with complete transparency and integrity. Our commitment to legal compliance and ethical business practices ensures that your mountain experience is not only unforgettable but also fully protected under Moroccan law.
-              </p>
-            </div>
           </CardContent>
         </Card>
       </main>

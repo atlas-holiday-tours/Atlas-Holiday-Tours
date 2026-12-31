@@ -23,7 +23,7 @@ export default function PrivacyPage() {
               <Lock aria-hidden className="h-8 w-8 text-clay" />
               <span>Privacy Policy</span>
             </CardTitle>
-            <p className="text-stone mt-2">Last updated: November 2026</p>
+            <p className="text-stone mt-2">Last updated: December 2026</p>
           </CardHeader>
           <CardContent className="max-w-none mt-6 space-y-6">
             <section>
@@ -35,7 +35,7 @@ export default function PrivacyPage() {
                 At {siteConfig.name}, we are committed to protecting your personal information and your right to privacy. This Privacy Policy explains how we collect, use, and safeguard your data when you use our website and book our trekking services.
               </p>
               <p className="text-stone-dark leading-relaxed mt-3">
-                We operate with complete transparency and will never sell, rent, or share your personal information with third parties for marketing purposes.
+                The person responsible for your data is {siteConfig.guideName}, operating as {siteConfig.name} in Imlil, Morocco. We will never sell, rent, or share your personal information with third parties for marketing purposes.
               </p>
             </section>
 
@@ -51,10 +51,10 @@ export default function PrivacyPage() {
               <h3 className="text-lg font-semibold text-ink mt-4 mb-2">Personal Information</h3>
               <ul className="list-disc pl-6 space-y-2 text-stone-dark">
                 <li>Full name</li>
-                <li>Contact information (phone number for WhatsApp communication)</li>
+                <li>Contact information (your phone number and WhatsApp profile name, or your email address)</li>
                 <li>Preferred trek date and number of participants</li>
                 <li>Fitness level assessment</li>
-                <li>Dietary restrictions and special requests</li>
+                <li>Dietary restrictions, allergies and special requests (optional)</li>
               </ul>
 
               <h3 className="text-lg font-semibold text-ink mt-4 mb-2">Automatically Collected Information</h3>
@@ -78,6 +78,9 @@ export default function PrivacyPage() {
                 <li><strong>Safety:</strong> To ensure appropriate trek difficulty matching your fitness level and to prepare for any special requirements.</li>
                 <li><strong>Customer Service:</strong> To respond to your inquiries and provide support before, during, and after your trek.</li>
               </ul>
+              <p className="text-stone-dark leading-relaxed mt-3">
+                We use your data to answer your request and carry out your booking, to meet our legal obligations and, for health-related details such as allergies, with your consent. You choose whether to share those details.
+              </p>
               <p className="text-stone-dark leading-relaxed mt-3 font-semibold">
                 We will never use your personal information for unsolicited marketing, advertising, or promotional purposes without your explicit consent.
               </p>
@@ -89,8 +92,8 @@ export default function PrivacyPage() {
                 {siteConfig.name} does not sell, trade, or rent your personal information to third parties. We may share limited information only in the following circumstances:
               </p>
               <ul className="list-disc pl-6 space-y-2 text-stone-dark">
-                <li><strong>Service Providers:</strong> We work with trusted local partners (mountain guides, guesthouse owners, mule handlers) who require minimal information to deliver your trek experience. These partners are bound by confidentiality agreements.</li>
-                <li><strong>WhatsApp Communication:</strong> When you contact us via WhatsApp ({siteConfig.contact.phoneDisplay}), your messages are subject to WhatsApp&apos;s own privacy policy. We use this platform for its convenience and security features.</li>
+                <li><strong>Service Providers:</strong> We work with trusted local partners (mountain guides, guesthouse owners, mule handlers) who receive only the information they need to deliver your trip.</li>
+                <li><strong>WhatsApp Communication:</strong> When you contact us via WhatsApp ({siteConfig.contact.phoneDisplay}), your messages are subject to WhatsApp&apos;s own privacy policy.</li>
                 <li><strong>Legal Requirements:</strong> We may disclose information if required by Moroccan law or to protect the safety of our clients and staff.</li>
               </ul>
             </section>
@@ -118,13 +121,12 @@ export default function PrivacyPage() {
             <section>
               <h2 className="font-serif text-2xl font-normal text-ink mb-3">6. Data Security</h2>
               <p className="text-stone-dark leading-relaxed">
-                We implement appropriate technical and organizational measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction. However, please note that no method of transmission over the internet is 100% secure, and we cannot guarantee absolute security.
+                We take reasonable care to protect your personal information. However, no method of transmission over the internet is 100% secure, and we cannot guarantee absolute security.
               </p>
               <ul className="list-disc pl-6 space-y-2 text-stone-dark mt-3">
                 <li>Secure HTTPS protocol for all website communications</li>
                 <li>Encrypted WhatsApp messaging for booking communications</li>
-                <li>Limited access to personal data (only authorized staff)</li>
-                <li>Regular security audits and updates</li>
+                <li>Booking details are not stored on this website</li>
               </ul>
             </section>
 
@@ -136,7 +138,7 @@ export default function PrivacyPage() {
               <ul className="list-disc pl-6 space-y-2 text-stone-dark mt-3">
                 <li>Booking and trek organization data: Retained for the duration of your trek and up to 1 year after completion for customer service purposes.</li>
                 <li>Communication records: Retained for up to 2 years for reference and dispute resolution.</li>
-                <li>After the retention period, your data is securely deleted or anonymized.</li>
+                <li>After the retention period, your data is deleted, unless the law requires us to keep it longer.</li>
               </ul>
             </section>
 
@@ -153,21 +155,24 @@ export default function PrivacyPage() {
                 <li><strong>Right to Withdraw Consent:</strong> Withdraw your consent at any time (though this may affect our ability to provide services).</li>
               </ul>
               <p className="text-stone-dark leading-relaxed mt-3">
-                To exercise any of these rights, please contact us via WhatsApp at {siteConfig.contact.phoneDisplay} or through our website contact form.
+                To exercise any of these rights, please contact us via WhatsApp at {siteConfig.contact.phoneDisplay} or by email at {siteConfig.contact.email}.
+              </p>
+              <p className="text-stone-dark leading-relaxed mt-3">
+                These rights are provided by Moroccan Law 09-08 on the protection of personal data and, where it applies to you, by the European GDPR, which also gives you the right to restrict processing and to receive your data in a portable format. You may also complain to the Moroccan data protection authority (CNDP, www.cndp.ma) or to the authority of your country.
               </p>
             </section>
 
             <section>
               <h2 className="font-serif text-2xl font-normal text-ink mb-3">9. Children&apos;s Privacy</h2>
               <p className="text-stone-dark leading-relaxed">
-                Our services are not directed to children under the age of 13. We do not knowingly collect personal information from children. If you are a parent or guardian and believe your child has provided us with personal information, please contact us immediately.
+                Bookings must be made by an adult. When a family travels with children, we only use the information the parent or guardian gives us to organize the trip. A parent or guardian can ask us to delete it at any time.
               </p>
             </section>
 
             <section>
               <h2 className="font-serif text-2xl font-normal text-ink mb-3">10. International Data Transfers</h2>
               <p className="text-stone-dark leading-relaxed">
-                {siteConfig.name} operates from Morocco. If you are accessing our website from outside Morocco, please be aware that your information may be transferred to, stored, and processed in Morocco, where data protection laws may differ from those in your country.
+                We operate from Morocco, so the information you send us is used there. WhatsApp (Meta) and GitHub, which hosts this website, may also process data in other countries, including the United States. Data protection laws in these countries may differ from those in yours.
               </p>
             </section>
 
@@ -186,7 +191,7 @@ export default function PrivacyPage() {
               <ul className="list-none space-y-2 text-stone-dark mt-3">
                 <li><strong>WhatsApp:</strong> {siteConfig.contact.phoneDisplay}</li>
                 <li><strong>Location:</strong> Imlil, Atlas Mountains, Morocco</li>
-                <li><strong>Website:</strong> Via our booking form</li>
+                <li><strong>Email:</strong> {siteConfig.contact.email}</li>
               </ul>
             </section>
 

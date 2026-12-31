@@ -37,6 +37,7 @@ export function BookingForm({ offer }: { offer: Offer }) {
   const pricePerPerson = getPricePerPerson(offer, participants)
   const totalPrice = pricePerPerson * participants
   const isSolo = tiers.length > 0 && participants < tiers[0].people
+  const hasSupplement = offer.soloPrice === undefined
   const activeTier = tiers.filter((tier) => tier.people <= participants).at(-1)
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -55,7 +56,7 @@ export function BookingForm({ offer }: { offer: Offer }) {
       `Participants: ${participants}`,
       `Price per person: ${formatPrice(pricePerPerson)}`,
       `Total price: ${formatPrice(totalPrice)}`,
-      ...(isSolo
+      ...(isSolo && hasSupplement
         ? [`Note: includes the solo traveler supplement (${formatPrice(siteConfig.pricing.soloSupplement)}).`]
         : []),
       `Fitness level: ${fitnessLevel || "Not specified"}`,
@@ -109,8 +110,8 @@ export function BookingForm({ offer }: { offer: Offer }) {
               isSolo && "bg-clay-light py-2.5 font-semibold text-clay-dark",
             )}
           >
-            Solo travelers: {formatPrice(tiers[0].pricePerPerson + siteConfig.pricing.soloSupplement)} (includes{" "}
-            {formatPrice(siteConfig.pricing.soloSupplement)} supplement)
+            Solo travelers: {formatPrice(getPricePerPerson(offer, 1))}
+            {hasSupplement && ` (includes ${formatPrice(siteConfig.pricing.soloSupplement)} supplement)`}
           </p>
         </div>
       )}
@@ -236,7 +237,7 @@ export function BookingForm({ offer }: { offer: Offer }) {
             <span>Participants</span>
             <span>× {participants}</span>
           </p>
-          {isSolo && (
+          {isSolo && hasSupplement && (
             <p className="mb-2 text-[13px] text-stone">
               Includes {formatPrice(siteConfig.pricing.soloSupplement)} solo traveler supplement
             </p>

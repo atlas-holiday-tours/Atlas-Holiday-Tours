@@ -7,7 +7,7 @@ import { siteConfig } from "@/lib/site"
 const quickLinks = [
   { href: "/#offers", label: "Our Offers" },
   { href: "/#about", label: "About" },
-  { href: "/#testimonials", label: "Reviews" },
+  { href: "/#reviews", label: "Reviews" },
   { href: "/#contact", label: "Contact" },
 ]
 

@@ -46,7 +46,7 @@ export type Offer = {
   image: string
   /** CSS object-position for the main image, when the default centered crop hides something. */
   imagePosition?: string
-  /** Extra photos shown next to the main image on the booking page. */
+  /** Extra photos on the booking page: two next to the main image, the others in a row below. */
   gallery?: GalleryPhoto[]
   /** Opening lines of the description, shown on the offer cards. */
   teaser: string
@@ -58,6 +58,8 @@ export type Offer = {
   dailyItinerary?: DailyItineraryItem[]
   proTips?: string[]
   pricingTiers?: PricingTier[]
+  /** Price for a single traveler, when it is not the smallest tier plus the solo supplement. */
+  soloPrice?: number
   note?: string
   specialFeatures?: SpecialFeature[]
 }
@@ -880,6 +882,70 @@ const offers: Record<string, Offer> = {
     ],
     note: "Prices are per person and quoted in euros (€), but you can pay in pounds sterling (£), US dollars ($) or Moroccan dirhams. Available all year round, starting and finishing in Marrakech.",
   },
+  "12": {
+    id: 12,
+    name: "Imlil to Setti Fadma",
+    description:
+      "The classic traverse from the Imlil massif to the Ourika valley and its waterfalls. Three days on foot in the High Atlas, over the Tizi n'Tamatert (2,279m) and Tizi n'Bbasen (3,172m) passes and through the Berber villages of the valleys, with a mule team, meals and nights along the way included.",
+    duration: "3 Days",
+    difficulty: "Moderate to Difficult",
+    price: 295,
+    maxGroupSize: 10,
+    highlights: [
+      "Classic traverse from the Imlil massif to the Ourika valley",
+      "Tizi n'Tamatert pass (2,279m)",
+      "Tizi n'Bbasen pass (3,172m)",
+      "Berber villages of Tachedirt, Ibbasen and Timichi",
+      "Setti Fadma and its waterfalls, if time allows",
+    ],
+    included: ["Transfer from Marrakech and back", "Guesthouses", "Guide, mule and cooking", "All meals"],
+    notIncluded: ["Soft drinks", "Trekking equipment", "Travel insurance", "Tips for the team", "Personal expenses"],
+    image: "/img_setti_fadma/ourika_valley.jpg",
+    gallery: [
+      { src: "/img_setti_fadma/trekker.jpg", position: "center 62%" },
+      { src: "/img_setti_fadma/berber_village.jpg", position: "center 85%" },
+      { src: "/img_setti_fadma/guesthouse.jpg", position: "center 60%" },
+      { src: "/img_setti_fadma/shared_meal.jpg", position: "center 72%" },
+      "/img_setti_fadma/meal.jpg",
+    ],
+    teaser:
+      "Three days from the Imlil massif to the Ourika valley and its waterfalls: two mountain passes, up to 3,172m, and the Berber villages in between.",
+    dailyItinerary: [
+      {
+        day: 1,
+        title: "Marrakech – Imlil – Imnan Valley – Tachedirt",
+        duration: "5 hours of walking",
+        description:
+          "Departure from Marrakech to Imlil, then on to the Tachedirt valley via Tizi n'Tamatert (2,279m) to reach the village in the valley of Ouanesekra. Night in Tachedirt, in a Berber shelter or bivouac.",
+        highlights: ["Drive from Marrakech to Imlil", "Tizi n'Tamatert pass (2,279m)", "Night in Tachedirt"],
+      },
+      {
+        day: 2,
+        title: "Tachedirt – Ibbasen – Timichi",
+        duration: "6 to 7 hours of walking",
+        description:
+          "Leave Tachedirt for Timichi via the Tizi n'Bbasen pass (3,172m). After the pass, walk down through the villages of Ibbasen and Timichi. Night in a bivouac or Berber house.",
+        highlights: ["Tizi n'Bbasen pass (3,172m)", "Villages of Ibbasen and Timichi", "Night in a bivouac or Berber house"],
+      },
+      {
+        day: 3,
+        title: "Timichi – Isghouarne – Agadir n'Ait Boulmane – Setti Fadma",
+        duration: "4 to 5 hours of walking",
+        description:
+          "Walk from Timichi to Setti Fadma, past the Berber villages of the valley, such as Tiourdou, Anfli, Tadrart and Chiker. After lunch, continue by Ait Boulmane to the centre of Setti Fadma, visit the waterfalls if there is time, then drive back to Marrakech.",
+        highlights: [
+          "Berber villages of Tiourdou, Anfli, Tadrart and Chiker",
+          "Setti Fadma waterfalls, if time allows",
+          "Return to Marrakech",
+        ],
+      },
+    ],
+    soloPrice: 560,
+    pricingTiers: [
+      { people: 2, pricePerPerson: 310 },
+      { people: 5, pricePerPerson: 295 },
+    ],
+  },
 }
 
 export function getOfferById(id: string): Offer | undefined {
@@ -915,7 +981,7 @@ export const offerGroups: OfferGroup[] = [
     id: "valleys",
     title: "Valleys & desert",
     subtitle: "Off the beaten path: hidden Berber valleys and the golden silence of the Sahara.",
-    offerIds: [4, 10, 7],
+    offerIds: [4, 12, 10, 7],
   },
 ]
 

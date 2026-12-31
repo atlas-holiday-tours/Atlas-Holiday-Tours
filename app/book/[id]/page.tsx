@@ -12,7 +12,6 @@ import { OfferCard } from "@/components/offer-card"
 import { pillButton } from "@/components/pill-button"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
-import { Stars } from "@/components/stars"
 import { Eyebrow, sectionTitle } from "@/components/typography"
 import { getAllOffers, getOfferById, getOfferGroup, type Offer } from "@/lib/data"
 import { getStartingPrice } from "@/lib/pricing"
@@ -100,9 +99,11 @@ export default async function BookingPage({ params }: BookingPageProps) {
   const lastSpace = offer.name.lastIndexOf(" ")
   const titleStart = offer.name.slice(0, lastSpace)
   const titleEnd = offer.name.slice(lastSpace + 1)
-  const sidePhotos = (offer.gallery ?? [])
-    .slice(0, 2)
-    .map((photo) => (typeof photo === "string" ? { src: photo, position: undefined } : photo))
+  const photos = (offer.gallery ?? []).map((photo) =>
+    typeof photo === "string" ? { src: photo, position: undefined } : photo,
+  )
+  const sidePhotos = photos.slice(0, 2)
+  const morePhotos = photos.slice(2)
 
   const facts: { icon: typeof Clock; label: string; value: string; meter?: boolean }[] = [
     { icon: Clock, label: "Duration", value: offer.duration },
@@ -156,7 +157,6 @@ export default async function BookingPage({ params }: BookingPageProps) {
               rel="noopener noreferrer"
               className="flex shrink-0 items-center gap-3 text-sm text-stone hover:text-ink"
             >
-              <Stars />
               <span>
                 See our reviews on <strong className="font-semibold text-ink">TripAdvisor</strong>
               </span>
@@ -206,6 +206,23 @@ export default async function BookingPage({ params }: BookingPageProps) {
             )}
           </div>
 
+          {morePhotos.length > 0 && (
+            <div className="mt-3 grid grid-cols-3 gap-3 lg:mt-4 lg:gap-4">
+              {morePhotos.map((photo) => (
+                <div key={photo.src} className="relative h-[120px] overflow-hidden rounded-lg md:h-[220px] lg:h-[260px]">
+                  <Image
+                    src={photo.src}
+                    alt=""
+                    fill
+                    sizes="(max-width: 1440px) 33vw, 420px"
+                    className="object-cover"
+                    style={photo.position ? { objectPosition: photo.position } : undefined}
+                  />
+                </div>
+              ))}
+            </div>
+          )}
+
           <dl
             className={cn(
               "mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-ink/10 bg-ink/10 lg:mt-6",
@@ -251,7 +268,6 @@ export default async function BookingPage({ params }: BookingPageProps) {
                 className="flex items-center justify-between gap-4 rounded-xl border border-ink/10 bg-paper px-6 py-[22px] hover:border-ink/25"
               >
                 <span className="flex items-center gap-3.5">
-                  <Stars />
                   <span>
                     <span className="block text-[15px] font-semibold">Our reviews on TripAdvisor</span>
                     <span className="text-[13px] text-stone">See what travelers say</span>

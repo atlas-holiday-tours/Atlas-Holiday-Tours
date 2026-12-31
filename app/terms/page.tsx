@@ -23,7 +23,7 @@ export default function TermsPage() {
               <FileText aria-hidden className="h-8 w-8 text-clay" />
               <span>Terms and Conditions</span>
             </CardTitle>
-            <p className="text-stone mt-2">Last updated: January 2024</p>
+            <p className="text-stone mt-2">Last updated: December 2026</p>
           </CardHeader>
           <CardContent className="max-w-none mt-6 space-y-6">
             <section>
@@ -48,7 +48,7 @@ export default function TermsPage() {
                 <li>You are in good physical health and fitness appropriate for the chosen activity level (beginner, intermediate, or advanced).</li>
                 <li>You do not have any medical conditions that could be aggravated by high-altitude trekking or strenuous physical activity.</li>
                 <li>You will inform the guide immediately if you experience any health issues during the trek.</li>
-                <li>You will follow all safety instructions provided by your certified mountain guide.</li>
+                <li>You will follow all safety instructions provided by your guide.</li>
                 <li>You understand that altitude sickness is a risk above 2,500 meters and that proper acclimatization is essential.</li>
               </ul>
               <p className="text-stone-dark leading-relaxed mt-3">
@@ -66,7 +66,7 @@ export default function TermsPage() {
               </p>
               <ul className="list-disc pl-6 space-y-2 text-stone-dark">
                 <li>Prices are displayed per person and vary based on group size.</li>
-                <li>Solo travelers are subject to a supplement of {formatPrice(siteConfig.pricing.soloSupplement)} (applicable only to tours with group pricing).</li>
+                <li>Solo travelers are subject to a supplement of {formatPrice(siteConfig.pricing.soloSupplement)} (applicable only to tours with group pricing, unless the tour page shows its own solo price).</li>
                 <li>Final pricing confirmation will be provided before payment.</li>
               </ul>
             </section>
@@ -84,22 +84,26 @@ export default function TermsPage() {
               <p className="text-stone-dark leading-relaxed mt-3 font-semibold">
                 Force Majeure: In the event of extreme weather conditions, natural disasters, or other circumstances beyond our control that make the trek unsafe, {siteConfig.name} reserves the right to cancel or modify the itinerary. In such cases, we will offer a full refund or the option to reschedule at no additional cost.
               </p>
+              <p className="text-stone-dark leading-relaxed mt-3">
+                If we have to cancel your trip for any other reason that is not your fault, you will also receive a full refund.
+              </p>
             </section>
 
             <section>
-              <h2 className="font-serif text-2xl font-normal text-ink mb-3">5. Limitation of Liability</h2>
+              <h2 className="font-serif text-2xl font-normal text-ink mb-3">5. Risks and Liability</h2>
               <p className="text-stone-dark leading-relaxed mb-3">
-                {siteConfig.name} takes every reasonable precaution to ensure the safety and well-being of our clients. However, mountain trekking involves inherent risks. By booking with us, you acknowledge that:
+                Mountain activities involve inherent risks, such as changing weather, altitude and uneven terrain, that cannot be removed entirely. {siteConfig.name} takes reasonable care to organize and guide each trip safely.
               </p>
               <ul className="list-disc pl-6 space-y-2 text-stone-dark">
-                <li>{siteConfig.name}, its guides, and partners are not liable for injuries, accidents, illness, or loss of property that occur during the trek.</li>
-                <li>You participate at your own risk and are responsible for your own travel insurance, including coverage for high-altitude trekking and medical evacuation.</li>
-                <li>The guide&apos;s decisions regarding safety and itinerary changes are final and must be respected.</li>
+                <li>{siteConfig.name} is responsible for the services it provides, as set out by law. Nothing in these terms excludes or limits liability for death or injury caused by our fault, or any other liability that cannot be excluded by law.</li>
+                <li>We are not responsible for damage caused by your own fault, by a third party unconnected with the trip, or by force majeure.</li>
+                <li>You are responsible for looking after your personal belongings during the trip.</li>
+                <li>The guide may change the route or turn back for safety reasons. Please follow these decisions.</li>
               </ul>
             </section>
 
             <section>
-              <h2 className="font-serif text-2xl font-normal text-ink mb-3">6. Insurance Requirement</h2>
+              <h2 className="font-serif text-2xl font-normal text-ink mb-3">6. Travel Insurance</h2>
               <p className="text-stone-dark leading-relaxed">
                 We strongly recommend that all participants obtain comprehensive travel insurance that covers:
               </p>
@@ -128,14 +132,21 @@ export default function TermsPage() {
             <section>
               <h2 className="font-serif text-2xl font-normal text-ink mb-3">9. Changes to Terms</h2>
               <p className="text-stone-dark leading-relaxed">
-                {siteConfig.name} reserves the right to modify these Terms of Service at any time. Updated terms will be posted on this page with a revised &ldquo;Last updated&rdquo; date.
+                We may update these Terms of Service. The version that applies to your trip is the one published on the day you book.
               </p>
             </section>
 
             <section>
-              <h2 className="font-serif text-2xl font-normal text-ink mb-3">10. Contact</h2>
+              <h2 className="font-serif text-2xl font-normal text-ink mb-3">10. Governing Law and Consumer Rights</h2>
               <p className="text-stone-dark leading-relaxed">
-                If you have any questions regarding these Terms of Service, please contact us via WhatsApp at {siteConfig.contact.phoneDisplay} or through our website booking form.
+                These terms are governed by Moroccan law. They do not deprive consumers of any mandatory rights they have by law, including the right to bring a dispute before the competent courts.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="font-serif text-2xl font-normal text-ink mb-3">11. Contact</h2>
+              <p className="text-stone-dark leading-relaxed">
+                If you have any questions regarding these Terms of Service, please contact us via WhatsApp at {siteConfig.contact.phoneDisplay} or by email at {siteConfig.contact.email}.
               </p>
             </section>
 

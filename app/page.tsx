@@ -20,14 +20,11 @@ import { JsonLd } from "@/components/json-ld"
 import { pillButton } from "@/components/pill-button"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
-import { Stars } from "@/components/stars"
-import { Testimonials } from "@/components/testimonials"
 import { TrekExplorer } from "@/components/trek-explorer"
 import { Eyebrow, sectionTitle } from "@/components/typography"
 import { getOfferById, offerGroups } from "@/lib/data"
 import { organizationJsonLd, pageMetadata } from "@/lib/seo"
 import { absoluteUrl, generalInquiryMessage, siteConfig, whatsappUrl } from "@/lib/site"
-import { testimonials } from "@/lib/testimonials"
 import { cn } from "@/lib/utils"
 
 export const metadata: Metadata = pageMetadata({ description: siteConfig.description, path: "/" })
@@ -77,7 +74,6 @@ export default function HomePage() {
     ...group,
     offers: group.offerIds.map((id) => getOfferById(String(id))).filter((offer) => offer !== undefined),
   }))
-  const averageRating = testimonials.reduce((sum, t) => sum + t.rating, 0) / testimonials.length
 
   return (
     <>
@@ -341,34 +337,26 @@ export default function HomePage() {
         </section>
 
         {/* Reviews */}
-        <section id="testimonials" className="scroll-mt-20 py-[72px] lg:scroll-mt-24 lg:py-[150px]">
-          <div className="shell">
-            <div className="mb-8 flex flex-col gap-6 lg:mb-14 lg:flex-row lg:items-end lg:justify-between">
-              <div>
-                <Eyebrow>Reviews</Eyebrow>
-                <h2 className={cn(sectionTitle, "mb-3 mt-4 lg:mb-4 lg:mt-[22px]")}>
-                  What Our Adventurers <em>Say</em>
-                </h2>
-                <p className="text-[15px] text-stone lg:text-lg">Real experiences from real travelers</p>
-              </div>
-              <div className="flex items-center gap-5 self-start rounded-lg border border-ink/10 bg-paper px-6 py-5 lg:gap-[22px] lg:self-auto lg:px-7 lg:py-[22px]">
-                <p className="font-serif text-[44px] leading-none lg:text-[54px]">{averageRating.toFixed(1)}</p>
-                <div className="flex flex-col gap-1.5 text-sm text-stone">
-                  <Stars rating={Math.round(averageRating)} className="[&_svg]:size-[18px]" />
-                  <span>{testimonials.length} traveler reviews</span>
-                  <a
-                    href={siteConfig.links.tripadvisor}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 font-semibold text-ink hover:text-clay"
-                  >
-                    See our reviews on TripAdvisor
-                    <ArrowUpRight aria-hidden className="size-4" />
-                  </a>
-                </div>
-              </div>
+        <section id="reviews" className="scroll-mt-20 py-[72px] lg:scroll-mt-24 lg:py-[150px]">
+          <div className="shell flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <Eyebrow>Reviews</Eyebrow>
+              <h2 className={cn(sectionTitle, "mb-3 mt-4 lg:mb-4 lg:mt-[22px]")}>
+                Trekked with us? <em>Tell your story</em>
+              </h2>
+              <p className="max-w-[560px] text-[15px] text-stone lg:text-lg">
+                Traveler reviews are published on TripAdvisor, where you can read them or share your own.
+              </p>
             </div>
-            <Testimonials testimonials={testimonials} />
+            <a
+              href={siteConfig.links.tripadvisor}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(pillButton({ tone: "outline" }), "shrink-0 self-start lg:self-auto")}
+            >
+              See our TripAdvisor page
+              <ArrowUpRight aria-hidden />
+            </a>
           </div>
         </section>
 
